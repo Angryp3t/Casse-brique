@@ -20,6 +20,8 @@ int main(){
     char touche;
 
     int ball[2]={5,12};
+    int barre=4;
+    int direction=0;
 
     char nivel[3][10];
 
@@ -37,8 +39,10 @@ int main(){
             init(level,nivel);
             while (menu==1)
             {
-                strcpy(touche ,lireCommandeNonBloquante());
-
+                touche =lireCommandeNonBloquante();
+                barre = move(barre,touche);
+                deplac(ball,nivel, direction, barre);
+                affichage_niveau(nivel,ball,barre);
                 
             };
             menu = 0;
