@@ -9,7 +9,7 @@ int main(){
     SetConsoleOutputCP(CP_UTF8); 
     SetConsoleCP(CP_UTF8); 
     setlocale(LC_ALL, ".UTF-8");
-    //- ■ - □ - 😁 - 😔
+    //- '■' - □ - 😁 - 😔
     system("cls");
     Sleep(100);
 
@@ -17,6 +17,11 @@ int main(){
     int score[3][2]={{0,0},{0,0},{0,0}};
     int nb = 0;
     int level = 1;
+    char touche;
+
+    int ball[2]={5,12};
+
+    char nivel[3][10];
 
     while (menu!=4)
     {
@@ -28,9 +33,21 @@ int main(){
         getchar();
 
         //===========
-        if (menu==1){printf("Le Jeu est lancé : ");}
+        if (menu==1){
+            init(level,nivel);
+            while (menu==1)
+            {
+                strcpy(touche ,lireCommandeNonBloquante());
 
-        else if (menu == 2){level = choixlevel();}
+                
+            };
+            menu = 0;
+        }
+
+        else if (menu == 2){
+            level = choixlevel();
+            menu = 0;
+        }
 
         else if(menu==3){printf("Les commandes sont les suivantes : \n - 'Q' pour aller à gauche\n - 'D' pour aller à droite \n - 'R' pour quitter\n");Sleep(3000);}
 

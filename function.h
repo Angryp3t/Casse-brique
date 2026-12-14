@@ -3,5 +3,7 @@
 
 char lireCommandeNonBloquante();
 int choixlevel();
+void init(int level, char nivel[3][10]);
+void affichage_niveau(char nivel[3][10], int ball[2]);
 
 #endif
